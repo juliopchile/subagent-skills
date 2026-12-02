@@ -4,7 +4,7 @@ Bugs in the scripts, harness problems and things not yet verified. When an item 
 
 | # | Area | Issue | Status |
 |---|---|---|---|
-| 1 | all | The scripts were rewritten around `scripts/common/lib.sh` (shared watchdog, reports and catalog table) and have not run against the CLIs yet. Run `dev/smoke.sh` once per harness. | to verify |
+| 1 | all | The scripts were rewritten around a shared `lib.sh` (watchdog, reports and catalog table) and have not run against the CLIs yet. Run `dev/smoke.sh` once per harness. | to verify |
 | 2 | claude | `report.sh` follows the documented stream-json events (`system` init, `assistant`, `user`, `result` with `permission_denials`); not yet checked against real output. | to verify |
 | 3 | claude | The docs say deny rules are evaluated first, but not explicitly that they hold under `PERMISSION_MODE=bypassPermissions`. | to verify |
 | 4 | opencode | Projects still on the V1 `permission` map (`bash`, `task`): confirm that OpenCode 2.4 still enforces it, or migrate them to V2 `permissions`. | to verify |

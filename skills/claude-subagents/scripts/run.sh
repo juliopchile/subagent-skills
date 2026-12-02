@@ -5,7 +5,7 @@
 #      ALLOW_SHELL=1|0 (1: any shell command not denied; 0: only the allow rules), FORK=1 (with a
 #      session id: branch it under a new id), WORKSPACE, WATCHDOG (default 120).
 set -u
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$(readlink -f "$0")")/lib.sh"
 run_args "$@"
 need claude
 WATCHDOG=${WATCHDOG:-120}

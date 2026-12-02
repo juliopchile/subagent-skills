@@ -9,7 +9,7 @@
 #   Exit: the CLI's own code, or 2 usage, 95 turn failed with exit 0, 96 no session,
 #   97 no output after 3 attempts, 98 CLI not found.
 
-HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+HERE=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
 
 die() { local code=$1; shift; echo "${0##*/}: $*" >&2; exit "$code"; }
 need() { command -v "$1" >/dev/null 2>&1 || die 98 "$1 not found in PATH"; }

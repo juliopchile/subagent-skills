@@ -2,7 +2,7 @@
 # Summarise a `codex exec --json` run: thread, tools, tokens and the final message.
 # Usage: report.sh <out.jsonl> [--tools] [--texts] [--raw]
 set -u
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$(readlink -f "$0")")/lib.sh"
 report_args "$@"
 report '
   ([$ev[] | select(.type == "thread.started") | .thread_id | strings] | last) as $thread

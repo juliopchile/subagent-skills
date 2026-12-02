@@ -2,7 +2,7 @@
 # Summarise a Claude Code stream-json run: session, model, duration, tools (with denials),
 # tokens, cost and the final message. Usage: report.sh <out.jsonl> [--tools] [--texts] [--raw]
 set -u
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$(readlink -f "$0")")/lib.sh"
 report_args "$@"
 report '
   ([$ev[] | select(.type == "system" and .subtype == "init")] | first // {}) as $init

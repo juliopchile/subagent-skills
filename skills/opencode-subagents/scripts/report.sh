@@ -2,7 +2,7 @@
 # Summarise an `opencode run --format json` run: session, tools, tokens, cost and the final message.
 # Usage: report.sh <out.jsonl> [--tools] [--texts] [--raw]
 set -u
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$(readlink -f "$0")")/lib.sh"
 report_args "$@"
 report '
   ([$ev[] | .sessionID | strings] | first) as $session

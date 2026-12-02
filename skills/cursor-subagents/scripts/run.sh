@@ -7,7 +7,7 @@
 #      0: only permissions.allow), CURSOR_AGENT (binary), WORKSPACE, WATCHDOG (default 120),
 #      CURSOR_API_KEY (instead of the login). EFFORT does not apply: it is part of the model id.
 set -u
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$(readlink -f "$0")")/lib.sh"
 run_args "$@"
 WATCHDOG=${WATCHDOG:-120}
 BIN=${CURSOR_AGENT:-$(command -v cursor-agent || command -v agent ||

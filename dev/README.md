@@ -37,7 +37,7 @@ Record each pair in `metrics.tsv` with kind `orchestrated` and the orchestrator 
 
 ## Model catalogs
 
-`catalog/<harness>.json` holds `harness`, `reviewed` (date of the last full review) and one entry per model:
+`skills/<harness>-subagents/references/catalog.json` holds `harness`, `reviewed` (date of the last full review) and one entry per model:
 
 | Field | Meaning |
 |---|---|
@@ -66,7 +66,7 @@ Rate a model at its best effort; the effort is chosen per task. Prefer evidence 
 
 Run it when `models.sh` shows `new` or `gone` rows, when a catalog is more than 30 days old, or when a model behaves clearly above or below its tier. Any agent can follow it:
 
-1. For each harness, list the live models (`models.sh` from a build, or the CLI command in its `SKILL.md`).
+1. For each harness, list the live models (`scripts/models.sh` of its skill).
 2. Add every new model with `tier: null` and today's `seen`; update `seen` on the live ones; keep the gone ones untouched.
 3. Rate what has evidence, following the rubric, and set `basis`.
 4. Set `reviewed` to today and run `dev/check.sh`.

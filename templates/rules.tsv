@@ -1,4 +1,4 @@
-# Rules behind templates/<level>/. Edit here, then run tools/templates.sh.
+# Rules behind templates/<level>/. Edit here, then run templates/templates.sh.
 # Columns, tab-separated: level, kind, value. A rule applies from its level up: low < medium < high.
 # Kinds:  cmd       shell command prefix to deny (words separated by spaces)
 #         read      path the agent must not read     write  path the agent must not edit

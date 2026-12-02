@@ -5,7 +5,7 @@
 #      name), FORK=1 (with a session id: branch it under a new id), WORKSPACE, WATCHDOG (default 60:
 #      Zen sometimes hangs before creating the session; 300 for models that think long first).
 set -u
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$(readlink -f "$0")")/lib.sh"
 run_args "$@"
 need opencode
 WATCHDOG=${WATCHDOG:-60}

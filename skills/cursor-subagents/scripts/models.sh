@@ -3,7 +3,7 @@
 # a -fast variant (grok-4.7-high-fast); they are folded into families: add the suffix you need.
 # Usage: models.sh [--rated] [regex]
 set -u
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$(readlink -f "$0")")/lib.sh"
 BIN=${CURSOR_AGENT:-$(command -v cursor-agent || command -v agent ||
   echo "$HOME/.config/Cursor/User/globalStorage/anysphere.cursor-agent-worker/agent-cli/.local/bin/cursor-agent")}
 [ -x "$BIN" ] || die 98 "cursor-agent not found (set CURSOR_AGENT)"

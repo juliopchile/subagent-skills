@@ -3,7 +3,7 @@
 # with their outcome, tokens and the final message. Usage: report.sh <out.jsonl> [--tools] [--texts] [--raw]
 # The result event joins every message of the turn: if the report is not the last one, use --texts.
 set -u
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$(readlink -f "$0")")/lib.sh"
 report_args "$@"
 report '
   ([$ev[] | .session_id | strings] | first) as $chat

@@ -1,17 +1,15 @@
 #!/usr/bin/env bash
-# Live smoke test of one harness; it spends a little quota. Builds the English skills into a
-# temporary directory, runs two short turns in a throwaway git repository that carries the medium
-# templates, prints both reports and appends one line to dev/metrics.tsv.
-# Usage: dev/smoke.sh <harness> <model|-> [effort]
+# Live smoke test of one harness; it spends a little quota. Runs two short turns in a throwaway
+# git repository that carries the medium templates, prints both reports and appends one line to
+# dev/metrics.tsv. Usage: dev/smoke.sh <harness> <model|-> [effort]
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 [ $# -ge 2 ] || { echo "usage: dev/smoke.sh <harness> <model|-> [effort]" >&2; exit 2; }
 h=$1 model=$2
 export EFFORT=${3:-}
-tmp=$(mktemp -d "/tmp/smoke-$h.XXXX")
-"$ROOT/tools/build.sh" en "$tmp/dist" >/dev/null || exit 1
-S=$tmp/dist/$h-subagents/scripts
+S=$ROOT/skills/$h-subagents/scripts
 [ -d "$S" ] || { echo "smoke.sh: no skill $h-subagents" >&2; exit 2; }
+tmp=$(mktemp -d "/tmp/smoke-$h.XXXX")
 
 repo=$tmp/repo
 mkdir -p "$repo"

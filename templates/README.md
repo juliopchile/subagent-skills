@@ -1,6 +1,6 @@
 # Permission templates
 
-Starting points for a project's agent permissions, one folder per level, generated from `rules.tsv` by `tools/templates.sh`. Each project adapts its copy (its own build and test commands, its own protected files); copies are not updated from here.
+Starting points for a project's agent permissions, one folder per level, generated from `rules.tsv` by `templates.sh`. Each project adapts its copy (its own build and test commands, its own protected files); copies are not updated from here.
 
 ```bash
 cp -a templates/medium/. <project>/    # -a keeps the skills links

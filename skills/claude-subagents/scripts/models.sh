@@ -3,5 +3,5 @@
 # An alias (fable, opus, sonnet, haiku) always resolves to the newest model of its family.
 # Usage: models.sh [--rated] [regex]
 set -u
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$(readlink -f "$0")")/lib.sh"
 NO_LIVE=1 catalog_table "$@" < /dev/null

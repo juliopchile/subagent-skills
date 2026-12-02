@@ -6,7 +6,7 @@
 #      WORKSPACE, WATCHDOG (default 120), CODEX_API_KEY (instead of the ChatGPT login).
 # Also writes <out>.last.md, the last message as Codex saves it.
 set -u
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$(readlink -f "$0")")/lib.sh"
 run_args "$@"
 need codex
 WATCHDOG=${WATCHDOG:-120}
