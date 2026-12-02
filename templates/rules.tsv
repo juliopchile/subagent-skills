@@ -1,0 +1,83 @@
+# Rules behind templates/<level>/. Edit here, then run tools/templates.sh.
+# Columns, tab-separated: level, kind, value. A rule applies from its level up: low < medium < high.
+# Kinds:  cmd       shell command prefix to deny (words separated by spaces)
+#         read      path the agent must not read     write  path the agent must not edit
+#         except    path carved out of read and write, where the harness supports it
+#         web       no web fetch or web search       subagent  no nested sub-agents
+#         outside   no files outside the project, /tmp excepted
+#         allow     shell command allowed when the shell is allow-list only
+low	cmd	rm -r
+low	cmd	rm -R
+low	cmd	rm -rf
+low	cmd	rm -fr
+low	cmd	rm -Rf
+low	cmd	rm -fR
+low	cmd	rm --recursive
+low	cmd	sudo
+low	cmd	git push
+low	cmd	git reset
+low	cmd	git clean
+low	cmd	git checkout
+low	cmd	git restore
+low	write	.env
+low	write	.env.*
+low	except	.env.example
+medium	cmd	rm -f
+medium	cmd	git commit
+medium	cmd	git add
+medium	cmd	git rm
+medium	cmd	git mv
+medium	cmd	git merge
+medium	cmd	git rebase
+medium	cmd	git cherry-pick
+medium	cmd	git revert
+medium	cmd	git tag
+medium	cmd	git stash
+medium	cmd	git switch
+medium	cmd	npm install
+medium	cmd	npm i
+medium	cmd	npm uninstall
+medium	cmd	npm update
+medium	cmd	pnpm add
+medium	cmd	pnpm install
+medium	cmd	pnpm remove
+medium	cmd	pnpm update
+medium	cmd	pnpm up
+medium	cmd	yarn add
+medium	cmd	yarn remove
+medium	cmd	bun add
+medium	cmd	bun install
+medium	cmd	bun remove
+medium	cmd	pip install
+medium	cmd	pip uninstall
+medium	cmd	uv add
+medium	cmd	uv remove
+medium	cmd	uv lock
+medium	cmd	uv pip
+medium	cmd	poetry add
+medium	cmd	poetry remove
+medium	cmd	cargo add
+medium	cmd	cargo remove
+medium	cmd	go get
+medium	read	.env
+medium	read	.env.*
+medium	write	.claude/settings.json
+medium	write	.claude/settings.local.json
+medium	write	.cursor/cli.json
+medium	write	.codex/**
+medium	write	opencode.json
+medium	write	opencode.jsonc
+high	cmd	curl
+high	cmd	wget
+high	cmd	ssh
+high	cmd	scp
+high	cmd	rsync
+high	web	*
+high	subagent	*
+high	outside	*
+high	allow	ls
+high	allow	pwd
+high	allow	git status
+high	allow	git diff
+high	allow	git log
+high	allow	git show

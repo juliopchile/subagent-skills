@@ -1,0 +1,9 @@
+{
+  "harness": "codex",
+  "reviewed": "2026-12-01",
+  "models": [
+    {"id": "gpt-5.6-terra", "tier": "A", "free": true, "context": 272000, "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "good_for": ["coding", "debugging", "refactoring", "architecture"], "basis": "usage", "seen": "2026-12-01", "note": "API $2 / $12 per 1M tokens in/out"},
+    {"id": "gpt-5.6-luna", "tier": "B", "free": true, "context": 272000, "efforts": ["low", "medium", "high", "xhigh", "max"], "good_for": ["coding", "fast", "cheap"], "basis": "vendor", "seen": "2026-12-01", "note": "API $0.20 / $1.20 per 1M tokens in/out"},
+    {"id": "gpt-6-luna", "tier": "C", "free": true, "context": 272000, "efforts": ["low", "medium", "high", "xhigh", "max"], "good_for": ["simple", "cheap"], "basis": "vendor", "seen": "2026-12-01", "note": "API $0.10 / $0.50 per 1M tokens in/out"}
+  ]
+}

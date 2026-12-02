@@ -1,0 +1,21 @@
+{
+  "harness": "opencode",
+  "reviewed": "2026-12-01",
+  "models": [
+    {"id": "opencode/deepseek-v4.1-flash-free", "tier": "A", "free": true, "context": null, "efforts": ["high"], "good_for": ["coding", "debugging", "refactoring", "architecture"], "basis": "usage", "seen": "2026-12-01", "note": "best free model in use; declare the high variant"},
+    {"id": "opencode/mimo-v2.6-flash-free", "tier": "B", "free": true, "context": 200000, "efforts": [], "good_for": ["refactoring", "coding"], "basis": "usage", "seen": "2026-12-01", "note": "window too small to take over a long session"},
+    {"id": "opencode/nemotron-3.5-lightning-free", "tier": "C", "free": true, "context": null, "efforts": [], "good_for": ["simple", "fast"], "basis": "usage", "seen": "2026-12-01", "note": ""},
+    {"id": "opencode/nemotron-3.5-super-vl-free", "tier": null, "free": true, "context": null, "efforts": [], "good_for": ["vision"], "basis": "usage", "seen": "2026-12-01", "note": "first choice to review screenshots"},
+    {"id": "opencode/flint-40b-free", "tier": null, "free": true, "context": null, "efforts": [], "good_for": [], "basis": null, "seen": "2026-12-01", "note": ""},
+    {"id": "opencode/iceman-free", "tier": null, "free": true, "context": null, "efforts": [], "good_for": [], "basis": null, "seen": "2026-12-01", "note": ""},
+    {"id": "opencode/big-pickle", "tier": null, "free": null, "context": null, "efforts": [], "good_for": [], "basis": null, "seen": "2026-12-01", "note": ""},
+    {"id": "opencode/hy4-flash-free", "tier": null, "free": true, "context": null, "efforts": [], "good_for": [], "basis": null, "seen": "2026-12-01", "note": ""},
+    {"id": "opencode/seaglass-alpha-free", "tier": null, "free": true, "context": null, "efforts": [], "good_for": [], "basis": null, "seen": "2026-12-01", "note": ""},
+    {"id": "opencode/tidepool-alpha-free", "tier": null, "free": true, "context": null, "efforts": [], "good_for": [], "basis": null, "seen": "2026-12-01", "note": ""},
+    {"id": "opencode/minimax-m3.1-flash-free", "tier": "B", "free": true, "context": null, "efforts": [], "good_for": ["agentic", "coding"], "basis": "usage", "seen": "2026-11-13", "note": "ends its turn when it announces a step"},
+    {"id": "opencode/glm-5.3-flash-free", "tier": "B", "free": true, "context": null, "efforts": [], "good_for": ["coding"], "basis": "usage", "seen": "2026-11-13", "note": ""},
+    {"id": "opencode/inkling-2-small-free", "tier": "B", "free": true, "context": null, "efforts": [], "good_for": ["architecture"], "basis": "usage", "seen": "2026-11-13", "note": ""},
+    {"id": "opencode/longcat-2.5-free", "tier": "C", "free": true, "context": null, "efforts": [], "good_for": ["coding"], "basis": "usage", "seen": "2026-11-13", "note": "experimental fallback"},
+    {"id": "opencode/beam-free", "tier": "C", "free": true, "context": null, "efforts": [], "good_for": ["simple", "fast"], "basis": "usage", "seen": "2026-11-13", "note": "skips tests on large tasks; fine to finish one"}
+  ]
+}
