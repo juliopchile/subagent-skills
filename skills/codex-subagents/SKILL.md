@@ -1,73 +1,73 @@
 ---
 name: codex-subagents
-description: Delegate a task to an OpenAI Codex CLI sub-agent (`codex exec`) from any orchestrator (Claude Code, Cursor, OpenCode, another Codex or a terminal), then read, resume or verify it. Use when work should go to OpenAI GPT models through Codex, with a ChatGPT plan or an API key, or to inspect or continue a Codex thread started that way.
+description: Delega una tarea a un subagente de Codex CLI de OpenAI (`codex exec`) desde cualquier orquestador (Claude Code, Cursor, OpenCode, otro Codex o una terminal), y después lee, retoma o verifica su trabajo. Úsala cuando el trabajo deba ir a modelos GPT de OpenAI por Codex, con un plan de ChatGPT o una API key, o para revisar o continuar un hilo de Codex iniciado así.
 ---
 
-# Codex sub-agents
+# Subagentes de Codex
 
-How to drive Codex CLI in exec mode from another agent. The protocol shared by every harness (choosing a model, writing the brief, launching, verifying, relaying) is in `references/delegation.md`: read it first. `S` is the directory of this file.
+Cómo manejar Codex CLI en modo exec desde otro agente. El protocolo que comparten todos los harness (elegir modelo, escribir el encargo, lanzar, verificar, relevar) está en `references/delegation.md`: léelo primero. `S` es el directorio de este archivo.
 
 | | Codex CLI |
 |---|---|
-| Command | `codex exec --json`, brief on stdin |
-| Models | `codex debug models`; the login (ChatGPT or API key) decides which |
-| Effort | `EFFORT=low…max` (`ultra` on some models), sent as `model_reasoning_effort` |
-| Sessions | `codex exec resume <thread>`; no fork outside the interactive UI |
-| Read-only | `SANDBOX=read-only` |
-| Permissions | a sandbox plus command rules in `.codex/rules/*.rules`; nothing by file path |
-| Billing | ChatGPT plan quota (the free plan included) or API key (per token) |
+| Comando | `codex exec --json`, encargo por stdin |
+| Modelos | `codex debug models`; la sesión (ChatGPT o API key) decide cuáles |
+| Esfuerzo | `EFFORT=low…max` (`ultra` en algunos modelos), enviado como `model_reasoning_effort` |
+| Sesiones | `codex exec resume <hilo>`; sin bifurcación fuera de la interfaz interactiva |
+| Solo lectura | `SANDBOX=read-only` |
+| Permisos | un sandbox más reglas de comandos en `.codex/rules/*.rules`; nada por ruta de archivo |
+| Cobro | cuota del plan de ChatGPT (incluido el gratuito) o API key (por token) |
 
-## Prerequisites
-
-```bash
-codex --version        # written against 0.172.0
-codex login status     # "Logged in using ChatGPT" or an API key
-jq --version           # 1.6 or later
-```
-
-- Auth: `codex login` (ChatGPT in a browser: the user does it), `codex login --with-api-key` (reads the key on stdin) or `CODEX_API_KEY` in the environment for exec.
-
-## Models and usage
-
-- `$S/scripts/models.sh` joins `codex debug models` with the catalog. The model `-` uses `model` and `model_reasoning_effort` from `~/.codex/config.toml`.
-- The ChatGPT quota runs out per window; past it a turn fails with `turn.failed` "You've hit your usage limit … try again at <date>" (run.sh exits 95). The interactive `/status` shows the limits. An API key has no quota and pays per token; the catalog notes give API prices.
-- With a ChatGPT login, prompts may be used for training depending on the account's settings; with an API key they are not.
-
-## Permissions
-
-Two layers, and neither works by file path:
-
-1. **Sandbox** (`SANDBOX`, default `workspace-write`): writes only under the workspace and `/tmp`, no network (`NETWORK=1` turns it on) and `.git` read-only, so the sub-agent cannot commit. `read-only` for reviews; `danger-full-access` removes it.
-2. **Command rules** in `.codex/rules/*.rules` and `~/.codex/rules/`: `prefix_rule(pattern=["git", "push"], decision="forbidden")`. The strictest match wins (`forbidden` over `prompt` over `allow`). run.sh sets `approval_policy="never"`, so what needs approval fails instead of hanging.
-
-- An `allow` rule runs its command **outside** the sandbox: never allow-list broadly.
-- Commands with redirections, substitutions, variables or globs are not split and match as one `bash -lc "<script>"`, so prefix rules miss them; the sandbox is the barrier that holds.
-- Protecting files by path (`.env`, lockfiles) is up to the brief and to `git status --short` when you verify.
-- `codex execpolicy check --rules <file> -- git push origin main` prints the decision for a command; `match = [...]` and `not_match = [...]` inside a rule are examples checked when the file loads.
-
-## Launch specifics
+## Requisitos
 
 ```bash
-EFFORT=high $S/scripts/run.sh gpt-5.6-terra "$O/brief.md" "$O/task.jsonl"
+codex --version        # escrita con la 0.172.0
+codex login status     # «Logged in using ChatGPT» o una API key
+jq --version           # 1.6 o superior
 ```
 
-- Besides the common variables: `SANDBOX` and `NETWORK=1`. Watchdog default: 120 s. It also writes `<out>.last.md`, the last message as Codex saves it.
-- Codex reads the workspace's `AGENTS.md` by itself; the brief still carries the task's rules.
-- Under the sandbox, files a check writes must go inside the workspace or `/tmp`.
+- Autenticación: `codex login` (ChatGPT en el navegador: lo hace el usuario), `codex login --with-api-key` (lee la key por stdin) o `CODEX_API_KEY` en el entorno para exec.
 
-## Sessions
+## Modelos y uso
 
-| Need | How | Effect |
+- `$S/scripts/models.sh` cruza `codex debug models` con el catálogo. El modelo `-` usa `model` y `model_reasoning_effort` de `~/.codex/config.toml`.
+- La cuota de ChatGPT se agota por ventana; pasada esa cuota, un turno falla con `turn.failed` «You've hit your usage limit … try again at <fecha>» (run.sh sale con 95). El `/status` interactivo muestra los límites. Una API key no tiene cuota y paga por token; las notas del catálogo traen precios de API.
+- Con sesión de ChatGPT, los prompts pueden usarse para entrenamiento según la configuración de la cuenta; con API key no.
+
+## Permisos
+
+Dos capas, y ninguna funciona por ruta de archivo:
+
+1. **Sandbox** (`SANDBOX`, por defecto `workspace-write`): escribe solo dentro del espacio de trabajo y en `/tmp`, sin red (`NETWORK=1` la activa) y con `.git` en solo lectura, así que el subagente no puede hacer commit. `read-only` para revisiones; `danger-full-access` lo quita.
+2. **Reglas de comandos** en `.codex/rules/*.rules` y `~/.codex/rules/`: `prefix_rule(pattern=["git", "push"], decision="forbidden")`. Gana la coincidencia más estricta (`forbidden` sobre `prompt` sobre `allow`). run.sh fija `approval_policy="never"`, así que lo que requiere aprobación falla en vez de quedarse colgado.
+
+- Una regla `allow` corre su comando **fuera** del sandbox: nunca hagas listas de permitidos amplias.
+- Los comandos con redirecciones, sustituciones, variables o comodines no se dividen y se comparan como un solo `bash -lc "<script>"`, así que las reglas por prefijo no los atrapan; la barrera que aguanta es el sandbox.
+- Proteger archivos por ruta (`.env`, lockfiles) queda a cargo del encargo y de `git status --short` al verificar.
+- `codex execpolicy check --rules <archivo> -- git push origin main` muestra la decisión para un comando; `match = [...]` y `not_match = [...]` dentro de una regla son ejemplos que se comprueban al cargar el archivo.
+
+## Al lanzar
+
+```bash
+EFFORT=high $S/scripts/run.sh gpt-5.6-terra "$O/encargo.md" "$O/tarea.jsonl"
+```
+
+- Además de las variables comunes: `SANDBOX` y `NETWORK=1`. Watchdog por defecto: 120 s. También escribe `<salida>.last.md`, el último mensaje tal como lo guarda Codex.
+- Codex lee el `AGENTS.md` del espacio de trabajo por su cuenta; aun así, el encargo lleva las reglas de la tarea.
+- Bajo el sandbox, los archivos que escriba una comprobación deben ir dentro del espacio de trabajo o en `/tmp`.
+
+## Sesiones
+
+| Necesidad | Cómo | Efecto |
 |---|---|---|
-| Send findings back | `run.sh <same model> fix.md task-2.jsonl <thread>` | `codex exec resume`: keeps the conversation; the prefix stays cached |
-| Relay to another model | the same with another model | `resume` accepts `-m` and inherits everything read |
-| Retry without contaminating | a new thread with a brief that carries the state | `codex fork` is interactive only |
-| Archive | `~/.codex/sessions/YYYY/MM/DD/rollout-*-<thread>.jsonl`; `codex archive <thread>` | `--ephemeral` would lose resume; run.sh never uses it |
+| Devolver hallazgos | `run.sh <mismo modelo> arreglo.md tarea-2.jsonl <hilo>` | `codex exec resume`: conserva la conversación; el prefijo sigue en caché |
+| Relevar a otro modelo | lo mismo con otro modelo | `resume` acepta `-m` y hereda todo lo leído |
+| Reintentar sin contaminar | un hilo nuevo con un encargo que lleve el estado | `codex fork` solo existe en modo interactivo |
+| Archivar | `~/.codex/sessions/AAAA/MM/DD/rollout-*-<hilo>.jsonl`; `codex archive <hilo>` | `--ephemeral` impediría retomar; run.sh nunca lo usa |
 
-## Known quirks
+## Problemas conocidos
 
-- `codex exec` refuses to run outside a git repository without `--skip-git-repo-check`; run.sh passes it.
-- `resume` accepts neither `-s` nor `-C`: run.sh sets the sandbox with `-c sandbox_mode=…` and the directory with `cd`, so a resumed turn keeps the task's sandbox.
-- `~/.codex/rules/default.rules` collects the `allow` rules approved in interactive sessions (even `git commit`); they are global and every sub-agent inherits them. Review it before trusting project rules.
-- A malformed rules file does not fail at start: after editing one, try a forbidden command.
-- `resume`, `fork` and `login` without arguments open interactive pickers; keep the ids (run.sh saves them in `.session`).
+- `codex exec` se niega a correr fuera de un repositorio git sin `--skip-git-repo-check`; run.sh lo pasa.
+- `resume` no acepta ni `-s` ni `-C`: run.sh fija el sandbox con `-c sandbox_mode=…` y el directorio con `cd`, para que un turno retomado conserve el sandbox de la tarea.
+- `~/.codex/rules/default.rules` acumula las reglas `allow` aprobadas en sesiones interactivas (incluso `git commit`); son globales y todo subagente las hereda. Revísalo antes de confiar en las reglas del proyecto.
+- Un archivo de reglas mal formado no falla al arrancar: después de editarlo, prueba un comando prohibido.
+- `resume`, `fork` y `login` sin argumentos abren selectores interactivos; guarda los ids (run.sh los deja en `.session`).

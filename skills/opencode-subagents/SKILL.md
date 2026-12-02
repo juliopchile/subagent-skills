@@ -1,71 +1,71 @@
 ---
 name: opencode-subagents
-description: Delegate a task to an OpenCode sub-agent (`opencode run`) from any orchestrator (Claude Code, Codex, Cursor, another OpenCode or a terminal), then read, resume, fork or verify it. Use when work should go to OpenCode Zen models (free ones such as DeepSeek, MiMo or Nemotron, or paid ones) or to any provider configured in OpenCode, or to inspect or continue an OpenCode session started that way.
+description: Delega una tarea a un subagente de OpenCode (`opencode run`) desde cualquier orquestador (Claude Code, Codex, Cursor, otro OpenCode o una terminal), y después lee, retoma, bifurca o verifica su trabajo. Úsala cuando el trabajo deba ir a modelos de OpenCode Zen (gratuitos como DeepSeek, MiMo o Nemotron, o de pago) o a cualquier proveedor configurado en OpenCode, o para revisar o continuar una sesión de OpenCode iniciada así.
 ---
 
-# OpenCode sub-agents
+# Subagentes de OpenCode
 
-How to drive OpenCode non-interactively from another agent. The protocol shared by every harness (choosing a model, writing the brief, launching, verifying, relaying) is in `references/delegation.md`: read it first. `S` is the directory of this file.
+Cómo manejar OpenCode de forma no interactiva desde otro agente. El protocolo que comparten todos los harness (elegir modelo, escribir el encargo, lanzar, verificar, relevar) está en `references/delegation.md`: léelo primero. `S` es el directorio de este archivo.
 
 | | OpenCode |
 |---|---|
-| Command | `opencode run --standalone --auto --format json` |
-| Models | `opencode models`: every provider you are logged into; Zen ids start with `opencode/`, free ones end in `-free` |
-| Effort | `EFFORT=<variant>`, sent as `-m <model>#<variant>`; the variant must exist for that model |
-| Sessions | resume by id, fork (`FORK=1`), export and import as JSON |
-| Read-only | no flag: `AGENT=plan` denies the edit tools, but the shell can still write |
-| Permissions | ordered rules in `opencode.json` (`permissions`; the last match wins) |
-| Billing | Zen free models (rate-limited; their providers train on your data), Zen paid, or your own provider keys |
+| Comando | `opencode run --standalone --auto --format json` |
+| Modelos | `opencode models`: todos los proveedores en los que tienes sesión; los ids de Zen empiezan con `opencode/` y los gratuitos terminan en `-free` |
+| Esfuerzo | `EFFORT=<variante>`, enviado como `-m <modelo>#<variante>`; la variante debe existir para ese modelo |
+| Sesiones | retomar por id, bifurcar (`FORK=1`), exportar e importar como JSON |
+| Solo lectura | sin flag: `AGENT=plan` deniega las herramientas de edición, pero la shell aún puede escribir |
+| Permisos | reglas ordenadas en `opencode.json` (`permissions`; gana la última coincidencia) |
+| Cobro | modelos gratuitos de Zen (con límite; sus proveedores entrenan con tus datos), Zen de pago, o tus propias keys de proveedor |
 
-## Prerequisites
+## Requisitos
 
 ```bash
-opencode --version   # written against 2.4.2
-opencode models      # run it inside the workspace
-jq --version         # 1.6 or later
+opencode --version   # escrita con la 2.4.2
+opencode models      # córrelo dentro del espacio de trabajo
+jq --version         # 1.6 o superior
 ```
 
-## Models and usage
+## Modelos y uso
 
-- `$S/scripts/models.sh` joins `opencode models` with the catalog. It shows the Zen provider by default; `models.sh .` shows every provider and `models.sh '^openai/'` just one.
-- Free Zen models come and go without notice, and their providers train on prompts and outputs: keep secrets out of the brief.
-- Free quota is per model or per account: `provider.free-limit`, or HTTP 429 with `retryAfterMs` (about 5 h).
-- `opencode stats --models --cost` shows usage per model (`--json` for scripts).
-- A variant the provider does not define must be declared in `opencode.json`:
+- `$S/scripts/models.sh` cruza `opencode models` con el catálogo. Por defecto muestra el proveedor Zen; `models.sh .` muestra todos y `models.sh '^openai/'` solo uno.
+- Los modelos gratuitos de Zen aparecen y desaparecen sin aviso, y sus proveedores entrenan con prompts y salidas: deja los secretos fuera del encargo.
+- La cuota gratuita es por modelo o por cuenta: `provider.free-limit`, o HTTP 429 con `retryAfterMs` (unas 5 h).
+- `opencode stats --models --cost` muestra el uso por modelo (`--json` para scripts).
+- Una variante que el proveedor no define debe declararse en `opencode.json`:
 
   ```json
   {"provider": {"opencode": {"models": {"deepseek-v4.1-flash-free": {"variants": {"high": {"reasoningEffort": "high"}}}}}}}
   ```
 
-## Permissions
+## Permisos
 
-- Non-interactive runs need `--auto` (run.sh passes it). It approves every request not explicitly denied, including `ask` rules and the default `ask` for reading `.env` files: only `deny` protects.
-- `opencode.json` in the V2 format: `"permissions": [{"action": "shell", "resource": "git push *", "effect": "deny"}, …]`, applied in order, the last match winning. Actions include `shell`, `read`, `edit`, `webfetch`, `websearch`, `subagent`, `skill` and `external_directory`. `*` matches anything, `/` included; a shell pattern ending in ` *` also matches the bare command. V1 used `permission`, `bash` and `task` instead.
-- Paths outside the project are allowed by default: deny `external_directory` and allow back what the task needs (`/tmp/*`, for example).
+- Las ejecuciones no interactivas necesitan `--auto` (run.sh lo pasa). Aprueba toda petición que no esté denegada explícitamente, incluidas las reglas `ask` y el `ask` por defecto para leer archivos `.env`: solo `deny` protege.
+- `opencode.json` en formato V2: `"permissions": [{"action": "shell", "resource": "git push *", "effect": "deny"}, …]`, aplicadas en orden; gana la última coincidencia. Las acciones incluyen `shell`, `read`, `edit`, `webfetch`, `websearch`, `subagent`, `skill` y `external_directory`. `*` coincide con cualquier cosa, `/` incluido; un patrón de shell que termina en ` *` también cubre el comando sin argumentos. V1 usaba `permission`, `bash` y `task`.
+- Las rutas fuera del proyecto están permitidas por defecto: deniega `external_directory` y vuelve a permitir lo que la tarea necesite (`/tmp/*`, por ejemplo).
 
-## Launch specifics
+## Al lanzar
 
 ```bash
-EFFORT=high $S/scripts/run.sh opencode/deepseek-v4.1-flash-free "$O/brief.md" "$O/task.jsonl"
+EFFORT=high $S/scripts/run.sh opencode/deepseek-v4.1-flash-free "$O/encargo.md" "$O/tarea.jsonl"
 ```
 
-- Besides the common variables: `AGENT`, `TITLE` (default: the brief's file name) and `FORK=1`. Watchdog default: 60 s, because Zen sometimes hangs before creating the session; use `WATCHDOG=300` for models that think long before their first event.
-- `--standalone` gives each run a private server, independent of the background service.
+- Además de las variables comunes: `AGENT`, `TITLE` (por defecto, el nombre del archivo del encargo) y `FORK=1`. Watchdog por defecto: 60 s, porque Zen a veces se cuelga antes de crear la sesión; usa `WATCHDOG=300` con modelos que piensan mucho antes de su primer evento.
+- `--standalone` da a cada ejecución un servidor privado, independiente del servicio en segundo plano.
 
-## Sessions
+## Sesiones
 
-| Need | How | Effect |
+| Necesidad | Cómo | Efecto |
 |---|---|---|
-| Send findings back | `run.sh <same model> fix.md task-2.jsonl <session>` | Keeps the conversation; with the same model the prefix stays cached |
-| Relay to another model | the same with another model | Re-sends the history uncached: the target needs a large enough window |
-| Retry without contaminating | `FORK=1 run.sh … <session>` | New id in `.session`; the original stays intact |
-| Archive or move | `opencode session export <id> > s.json`, `opencode session import s.json` | The whole session as JSON |
+| Devolver hallazgos | `run.sh <mismo modelo> arreglo.md tarea-2.jsonl <sesión>` | Conserva la conversación; con el mismo modelo el prefijo sigue en caché |
+| Relevar a otro modelo | lo mismo con otro modelo | Reenvía el historial sin caché: el destino necesita una ventana suficiente |
+| Reintentar sin contaminar | `FORK=1 run.sh … <sesión>` | Id nuevo en `.session`; la original queda intacta |
+| Archivar o mover | `opencode session export <id> > s.json`, `opencode session import s.json` | La sesión completa en JSON |
 
-## Known quirks
+## Problemas conocidos
 
-- Hang before the session exists: the log (`~/.local/share/opencode/log/`) shows `init` and never `created id=`. It is intermittent and hits any model; the watchdog retries.
-- If run.sh fails mid-task (a provider 400, for example), check whether the session finished anyway before relaunching: `opencode session export <id>` shows its last message.
-- Every turn re-sends about 8K tokens of OpenCode's system prompt, cached within a session; switching models mid-session loses the cache.
-- `AI_APICallError: Insufficient balance` in the log comes from the agent that titles sessions: harmless.
-- MiniMax models end their turn when they announce a step ("now I will…"): send short blocks, one per message on the same session, and ask for no text between tool calls.
-- Beam models skip tests and pad code on large tasks; as a relay they finish a started task well.
+- Cuelgue antes de que exista la sesión: el log (`~/.local/share/opencode/log/`) muestra `init` y nunca `created id=`. Es intermitente y afecta a cualquier modelo; el watchdog reintenta.
+- Si run.sh falla a mitad de la tarea (un 400 del proveedor, por ejemplo), revisa si la sesión terminó igual antes de relanzar: `opencode session export <id>` muestra su último mensaje.
+- Cada turno reenvía unos 8K tokens del prompt de sistema de OpenCode, en caché dentro de una sesión; cambiar de modelo a mitad de sesión pierde la caché.
+- `AI_APICallError: Insufficient balance` en el log viene del agente que titula las sesiones: es inofensivo.
+- Los modelos MiniMax terminan su turno cuando anuncian un paso («ahora voy a…»): manda bloques cortos, uno por mensaje sobre la misma sesión, y pide que no escriban texto entre herramientas.
+- Los modelos Beam se saltan tests e inflan el código en tareas grandes; como relevo terminan bien una tarea empezada.

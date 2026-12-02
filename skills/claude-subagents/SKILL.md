@@ -1,65 +1,65 @@
 ---
 name: claude-subagents
-description: Delegate a task to a Claude Code sub-agent (`claude -p`) from any orchestrator (Codex, Cursor, OpenCode, another Claude Code or a terminal), then read, resume, fork or verify it. Use when work should go to Claude models (Fable, Opus, Sonnet, Haiku) through the Claude Code CLI, or to inspect or continue a session started that way.
+description: Delega una tarea a un subagente de Claude Code (`claude -p`) desde cualquier orquestador (Codex, Cursor, OpenCode, otro Claude Code o una terminal), y después lee, retoma, bifurca o verifica su trabajo. Úsala cuando el trabajo deba ir a modelos de Claude (Fable, Opus, Sonnet, Haiku) por el CLI de Claude Code, o para revisar o continuar una sesión iniciada así.
 ---
 
-# Claude Code sub-agents
+# Subagentes de Claude Code
 
-How to drive Claude Code in print mode from another agent. The protocol shared by every harness (choosing a model, writing the brief, launching, verifying, relaying) is in `references/delegation.md`: read it first. `S` is the directory of this file.
+Cómo manejar Claude Code en modo print desde otro agente. El protocolo que comparten todos los harness (elegir modelo, escribir el encargo, lanzar, verificar, relevar) está en `references/delegation.md`: léelo primero. `S` es el directorio de este archivo.
 
 | | Claude Code |
 |---|---|
-| Command | `claude -p --output-format stream-json --verbose`, brief on stdin |
-| Models | aliases `fable`, `opus`, `sonnet`, `haiku` (the newest of each family) or full ids; no command lists them |
-| Effort | `EFFORT=low\|medium\|high\|xhigh\|max` (`--effort`) |
-| Sessions | resume by id, fork (`FORK=1`); stored per workspace under `~/.claude/projects/` |
-| Read-only | `PERMISSION_MODE=plan` |
-| Permissions | a permission mode plus allow, ask and deny rules in `.claude/settings.json` |
-| Billing | Claude subscription (5-hour and weekly limits) or API key (per token) |
+| Comando | `claude -p --output-format stream-json --verbose`, encargo por stdin |
+| Modelos | alias `fable`, `opus`, `sonnet`, `haiku` (el más nuevo de cada familia) o ids completos; ningún comando los lista |
+| Esfuerzo | `EFFORT=low\|medium\|high\|xhigh\|max` (`--effort`) |
+| Sesiones | retomar por id, bifurcar (`FORK=1`); se guardan por espacio de trabajo en `~/.claude/projects/` |
+| Solo lectura | `PERMISSION_MODE=plan` |
+| Permisos | un modo de permisos más reglas allow, ask y deny en `.claude/settings.json` |
+| Cobro | suscripción de Claude (límites por 5 horas y semanales) o API key (por token) |
 
-## Prerequisites
-
-```bash
-claude --version     # written against 2.1.332
-claude auth status   # a subscription login, or ANTHROPIC_API_KEY in the environment
-jq --version         # 1.6 or later
-```
-
-## Models and usage
-
-- `$S/scripts/models.sh` prints the catalog: Claude Code cannot list models. An alias always resolves to the newest model of its family; a full id pins one.
-- Subscription limits apply per 5-hour window and per week; `/usage` in an interactive session shows what is left. A run that hits them ends with `is_error` (run.sh exits 95; report.sh prints the message).
-- Every run reports `total_cost_usd`, its API price even under a subscription; report.sh prints it as `cost`.
-
-## Permissions
-
-- Print mode cannot ask anyone: run.sh passes `--permission-prompts none`, so whatever would prompt is denied and the sub-agent sees the denial. report.sh counts denials (`denied=`) and marks them with `--tools`.
-- `PERMISSION_MODE` (default `acceptEdits`): `acceptEdits` edits files in the workspace; `plan` is read-only; `dontAsk` runs only what rules pre-approve; `auto` lets a classifier approve (depends on plan and model); `bypassPermissions` skips every check, only for disposable environments.
-- `ALLOW_SHELL=1` (default) adds `--allowedTools Bash` for this run only, so the sub-agent can run its checks; deny rules still win. `ALLOW_SHELL=0` leaves the shell to the allow rules.
-- Rules in `.claude/settings.json` (`permissions.allow`, `ask`, `deny`): deny wins over ask and allow, and an allow cannot carve an exception out of a deny. `Bash(git push *)` also matches a bare `git push`; `Read(.env)` and `Edit(.env)` match at any depth; `Read(!.env.example)` after a deny carves that file out.
-
-## Launch specifics
+## Requisitos
 
 ```bash
-EFFORT=high $S/scripts/run.sh sonnet "$O/brief.md" "$O/task.jsonl"
+claude --version     # escrita con la 2.1.332
+claude auth status   # sesión con suscripción, o ANTHROPIC_API_KEY en el entorno
+jq --version         # 1.6 o superior
 ```
 
-- Besides the common variables: `PERMISSION_MODE`, `ALLOW_SHELL` and `FORK=1`. Watchdog default: 120 s.
-- The sub-agent loads the workspace like an interactive session: `CLAUDE.md`, settings, skills, hooks and MCP servers. A project hook or MCP server runs for it too.
+## Modelos y uso
 
-## Sessions
+- `$S/scripts/models.sh` imprime el catálogo: Claude Code no puede listar modelos. Un alias siempre apunta al modelo más nuevo de su familia; un id completo fija uno.
+- Los límites de la suscripción son por ventana de 5 horas y por semana; `/usage` en una sesión interactiva muestra lo que queda. Una ejecución que los alcanza termina con `is_error` (run.sh sale con 95; report.sh imprime el mensaje).
+- Cada ejecución informa `total_cost_usd`, su precio de API aunque haya suscripción; report.sh lo imprime como `cost`.
 
-| Need | How | Effect |
+## Permisos
+
+- El modo print no puede preguntarle a nadie: run.sh pasa `--permission-prompts none`, así que todo lo que pediría permiso se deniega y el subagente ve la denegación. report.sh las cuenta (`denied=`) y las marca con `--tools`.
+- `PERMISSION_MODE` (por defecto `acceptEdits`): `acceptEdits` edita archivos dentro del espacio de trabajo; `plan` es de solo lectura; `dontAsk` corre solo lo que las reglas aprueban de antemano; `auto` deja que un clasificador apruebe (depende del plan y del modelo); `bypassPermissions` se salta todo control, solo para entornos desechables.
+- `ALLOW_SHELL=1` (por defecto) agrega `--allowedTools Bash` solo para esa ejecución, para que el subagente pueda correr sus comprobaciones; las reglas deny siguen ganando. `ALLOW_SHELL=0` deja la shell a las reglas allow.
+- Reglas en `.claude/settings.json` (`permissions.allow`, `ask`, `deny`): deny gana a ask y a allow, y un allow no puede abrir una excepción en un deny. `Bash(git push *)` también cubre `git push` sin argumentos; `Read(.env)` y `Edit(.env)` aplican a cualquier profundidad; `Read(!.env.example)` después de un deny excluye ese archivo.
+
+## Al lanzar
+
+```bash
+EFFORT=high $S/scripts/run.sh sonnet "$O/encargo.md" "$O/tarea.jsonl"
+```
+
+- Además de las variables comunes: `PERMISSION_MODE`, `ALLOW_SHELL` y `FORK=1`. Watchdog por defecto: 120 s.
+- El subagente carga el espacio de trabajo como una sesión interactiva: `CLAUDE.md`, settings, skills, hooks y servidores MCP. Un hook o un servidor MCP del proyecto también corre para él.
+
+## Sesiones
+
+| Necesidad | Cómo | Efecto |
 |---|---|---|
-| Send findings back | `run.sh <same model> fix.md task-2.jsonl <session>` | Keeps the conversation; the prefix stays cached |
-| Relay to another model | the same with another model | `--model` switches the model on resume; no cache |
-| Retry without contaminating | `FORK=1 run.sh … <session>` | New id in `.session`; the original stays intact |
-| Archive | `~/.claude/projects/<workspace path>/<session>.jsonl` | Resumes only from the same workspace |
+| Devolver hallazgos | `run.sh <mismo modelo> arreglo.md tarea-2.jsonl <sesión>` | Conserva la conversación; el prefijo sigue en caché |
+| Relevar a otro modelo | lo mismo con otro modelo | `--model` cambia el modelo al retomar; sin caché |
+| Reintentar sin contaminar | `FORK=1 run.sh … <sesión>` | Id nuevo en `.session`; la original queda intacta |
+| Archivar | `~/.claude/projects/<ruta del espacio de trabajo>/<sesión>.jsonl` | Solo se retoma desde el mismo espacio de trabajo |
 
-## Known quirks
+## Problemas conocidos
 
-- In print mode a settings file that fails validation is silently ignored (`claude --help`): a typo in `.claude/settings.json` drops its deny rules without warning. Check it with `jq . .claude/settings.json` and try one denied command.
-- `--output-format stream-json` needs `--verbose` with `-p`; run.sh passes it.
-- Print mode skips the workspace trust dialog: delegate only in workspaces you trust.
-- The sub-agent can start sub-agents of its own (the `Agent` tool); deny `Agent` to prevent it.
-- `--no-session-persistence` makes a session impossible to resume; run.sh never uses it.
+- En modo print, un archivo de settings que no valida se ignora en silencio (`claude --help`): un error de tipeo en `.claude/settings.json` borra sus reglas deny sin aviso. Revísalo con `jq . .claude/settings.json` y prueba un comando denegado.
+- `--output-format stream-json` exige `--verbose` junto con `-p`; run.sh lo pasa.
+- El modo print se salta el diálogo de confianza del espacio de trabajo: delega solo en espacios de trabajo en los que confíes.
+- El subagente puede lanzar subagentes propios (la herramienta `Agent`); deniega `Agent` para impedirlo.
+- `--no-session-persistence` impide retomar la sesión; run.sh nunca lo usa.
