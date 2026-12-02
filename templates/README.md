@@ -16,7 +16,7 @@ Every level holds the same files, and `empty` (no rules: each harness's defaults
 | `opencode.json` | OpenCode (V2 format: `permissions`) |
 | `.claude/skills`, `.agents/skills` → `../skills` | links to the project's `skills/` folder |
 
-`.claude/skills/` and `.agents/skills/` are enough for the four harnesses: Claude Code reads the first one, Codex the second, OpenCode and Cursor both.
+`.claude/skills/` and `.agents/skills/` are enough for the four harnesses: Claude Code reads the first one, Codex the second, OpenCode and Cursor both. A project that keeps other harness folders (`.codex`, `.opencode`, `.cursor`) gives each the same `skills` → `../skills` link, as the root `README.md` recommends.
 
 ## Levels
 

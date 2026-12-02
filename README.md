@@ -26,26 +26,43 @@ skills/<harness>-subagents/
 
 Each branch is one language, and the folder is called `skills/` in all of them: `main` is English, `es` is Spanish. A project clones the branch of its language.
 
-## Using the skills
+## Installing
 
-Clone once per computer, link the skills where each harness looks for them, and update with a pull:
+Clone the branch of your language (`main` for English, `es` for Spanish) in one of two places, and update it with a pull:
 
 ```bash
+# A. One clone per computer, shared by every project
 git clone -b main --single-branch https://github.com/juliopchile/subagent-skills ~/.local/share/subagent-skills
-mkdir -p ~/.claude/skills ~/.agents/skills
-ln -s ~/.local/share/subagent-skills/skills/*-subagents ~/.claude/skills/
-ln -s ~/.local/share/subagent-skills/skills/*-subagents ~/.agents/skills/
 git -C ~/.local/share/subagent-skills pull
+
+# B. A clone inside the project; add .subagent-skills/ to the project's .gitignore
+git clone -b main --single-branch https://github.com/juliopchile/subagent-skills .subagent-skills
+git -C .subagent-skills pull
 ```
 
-| Harness | Project folders | User folders |
-|---|---|---|
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-| Codex | `.agents/skills/` | `~/.agents/skills/` |
-| OpenCode | `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` |
-| Cursor | `.cursor/skills/`, `.agents/skills/`, `.claude/skills/`, `.codex/skills/` | `~/.cursor/skills/` |
+Each harness you delegate to must be installed and logged in on that computer: the skills install and authenticate nothing.
 
-`.claude/skills/` and `.agents/skills/` reach all four, in a project or in the home folder; how a project wires them in is up to the project. Each harness you delegate to must be installed and logged in on that computer: the skills install and authenticate nothing.
+## Using the skills in a project
+
+The recommended layout keeps every skill of the project in its own `skills/` folder: each sub-agent skill is a symbolic link there, next to the project's own skills, and the `skills` folder of every harness the project uses (`.agents`, `.claude`, `.codex`, `.opencode`, `.cursor`…) is a symbolic link to `skills/`. Every harness then sees the same skills, and only inside that project.
+
+```bash
+cd <project>
+ln -s ~/.local/share/subagent-skills/skills/*-subagents skills/     # A: absolute links into your home
+ln -sr .subagent-skills/skills/*-subagents skills/                  # B: relative links into the project
+for h in .agents .claude .codex .opencode .cursor; do mkdir -p "$h" && ln -s ../skills "$h/skills"; done
+```
+
+- With A, the links in `skills/` point into your home: keep them out of git (`skills/*-subagents` in `.gitignore`) and create them in each computer's setup. With B they are relative and can be committed.
+- The harness links (`.claude/skills` → `../skills`) are relative: they belong to the project and are committed.
+- Linking the skills into user folders (`~/.claude/skills`, `~/.agents/skills`) also works, but then every session of every project loads them and they mix with the user's own skills; it is not recommended.
+
+| Harness | Reads skills from |
+|---|---|
+| Claude Code | `.claude/skills/` |
+| Codex | `.agents/skills/` |
+| OpenCode | `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` |
+| Cursor | `.cursor/skills/`, `.agents/skills/`, `.claude/skills/`, `.codex/skills/` |
 
 ## Permission templates
 
