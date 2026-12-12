@@ -44,7 +44,8 @@ if [ ${#failed[@]} -gt 0 ]; then result="fail:$(IFS=,; echo "${failed[*]}")"; fi
 
 case $h in
   claude) cli=$(claude --version) ;; codex) cli=$(codex --version) ;;
-  cursor) cli=$(cursor-agent --version) ;; opencode) cli=$(opencode --version) ;; *) cli=? ;;
+  cursor) cli=$(cursor-agent --version) ;; opencode) cli=$(opencode --version) ;;
+  grok) cli=$(grok --version) ;; antigravity) cli=$(agy --version) ;; *) cli=? ;;
 esac
 tokens=$(sed -nE 's/.*tokens in=([0-9]+) out=([0-9]+).*/\1\t\2/p' <<< "$r1" | head -1)
 printf '%s\tsmoke\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t\n' "$(date +%F)" "$h" "$(head -1 <<< "$cli")" "$model" \

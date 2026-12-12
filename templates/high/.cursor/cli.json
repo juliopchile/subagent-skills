@@ -74,6 +74,8 @@
       "Write(**/.codex/**)",
       "Write(**/opencode.json)",
       "Write(**/opencode.jsonc)",
+      "Write(**/.grok/**)",
+      "Write(**/.agents/antigravity-settings.json)",
       "WebFetch(*)"
     ]
   }

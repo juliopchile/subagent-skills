@@ -23,5 +23,5 @@ else
   run_watched "$PROMPT" codex exec "${ARGS[@]}" -
 fi
 save_session thread_id
-if [ "$RC" -eq 0 ] && grep -q '"type": \?"turn.failed"' "$OUT"; then RC=95; fi
+if [ "$RC" -eq 0 ] && turn_failed '.type == "turn.failed"'; then RC=95; fi
 finish

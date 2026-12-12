@@ -1,6 +1,6 @@
 ---
 name: claude-subagents
-description: Delegate a task to a Claude Code sub-agent (`claude -p`) from any orchestrator (Codex, Cursor, OpenCode, another Claude Code or a terminal), then read, resume, fork or verify it. Use when work should go to Claude models (Fable, Opus, Sonnet, Haiku) through the Claude Code CLI, or to inspect or continue a session started that way.
+description: Delegate a task to a Claude Code sub-agent (`claude -p`) from any orchestrator (Codex, Cursor, Grok, OpenCode, Antigravity, another Claude Code or a terminal), then read, resume, fork or verify it. Use when work should go to Claude models (Fable, Opus, Sonnet, Haiku) through the Claude Code CLI, or to inspect or continue a session started that way.
 ---
 
 # Claude Code sub-agents

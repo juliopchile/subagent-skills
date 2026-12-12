@@ -1,11 +1,13 @@
 ---
 name: cursor-subagents
-description: Delegate a task to a Cursor CLI sub-agent (`cursor-agent -p`) from any orchestrator (Claude Code, Codex, OpenCode, another Cursor or a terminal), then read, resume or verify it. Use when work should go to the models of a Cursor account (Auto, Composer, Claude, GPT, Grok, Gemini and others), or to inspect or continue a Cursor chat started that way.
+description: Delegate a task to a Cursor CLI sub-agent (`cursor-agent -p`) from any orchestrator (Claude Code, Codex, OpenCode, Grok, Antigravity, another Cursor or a terminal), then read, resume or verify it. Use when work should go to the models of a Cursor account (Auto, Composer, Claude, GPT, Grok, Gemini and others) through `cursor-agent`, or to inspect or continue a Cursor chat started that way. If only Grok Build (`grok`) is installed or signed in, use grok-subagents instead.
 ---
 
 # Cursor CLI sub-agents
 
 How to drive Cursor CLI in print mode from another agent. The protocol shared by every harness (choosing a model, writing the brief, launching, verifying, relaying) is in `references/delegation.md`: read it first. `S` is the directory of this file.
+
+**Cursor or Grok?** Grok Build (`grok`, skill `grok-subagents`) now signs in with a Cursor account too, and users may call either one "Cursor". If the user asks for Cursor and `cursor-agent` is missing or not signed in (`cursor-agent status`) while `grok whoami` shows a login, use `grok-subagents` and say so; if they ask for Grok and only `cursor-agent` works, use this skill.
 
 | | Cursor CLI |
 |---|---|
@@ -20,12 +22,12 @@ How to drive Cursor CLI in print mode from another agent. The protocol shared by
 ## Prerequisites
 
 ```bash
-cursor-agent --version   # written against 2026.11.22; new installs also name it `agent`
+cursor-agent --version   # written against 2026.12.10
 cursor-agent models      # fails without auth
 jq --version             # 1.6 or later
 ```
 
-- Install: `curl https://cursor.com/install -fsS | bash` (puts `cursor-agent` and `agent` in `~/.local/bin`). The desktop app ships a copy under `~/.config/Cursor/User/globalStorage/anysphere.cursor-agent-worker/agent-cli/.local/bin/`; run.sh tries `CURSOR_AGENT`, `cursor-agent`, `agent` and then that path.
+- Install: `curl https://cursor.com/install -fsS | bash` (puts `cursor-agent` in `~/.local/bin`). The desktop app ships a copy under `~/.config/Cursor/User/globalStorage/anysphere.cursor-agent-worker/agent-cli/.local/bin/`; run.sh tries `CURSOR_AGENT`, `cursor-agent` and then that path. It never runs `agent`: Grok Build installs that name too.
 - Auth: `cursor-agent login` (interactive: the user does it) or `CURSOR_API_KEY`. With the key in the environment `cursor-agent status` says "Not logged in", and runs work anyway.
 
 ## Models and usage
@@ -48,6 +50,7 @@ $S/scripts/run.sh auto "$O/brief.md" "$O/task.jsonl"
 ```
 
 - Besides the common variables: `MODE`, `ALLOW_SHELL` and `CURSOR_AGENT`. `EFFORT` is ignored. Watchdog default: 120 s.
+- The CLI takes the brief only as an argument: run.sh passes it after `--` and refuses a brief of 128 KiB or more (the Linux limit for one argument). It is visible in `ps` while the run lasts.
 - Without a chat id, run.sh runs `create-chat` and saves the id in `.session` before launching, so a hang never loses the chat; retries resume the same chat.
 - A chat is bound to its `--workspace`: resume it from the same one.
 

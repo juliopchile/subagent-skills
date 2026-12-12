@@ -67,6 +67,8 @@ medium	write	.cursor/cli.json
 medium	write	.codex/**
 medium	write	opencode.json
 medium	write	opencode.jsonc
+medium	write	.grok/**
+medium	write	.agents/antigravity-settings.json
 high	cmd	curl
 high	cmd	wget
 high	cmd	ssh

@@ -4,7 +4,7 @@ Manual tools for maintaining this repository. Nothing here runs automatically or
 
 | File | Use |
 |---|---|
-| `check.sh` | Static checks: script syntax, shellcheck when installed, catalogs, parity between languages, templates in sync with `rules.tsv`, Codex rules that load |
+| `check.sh` | Static checks: script syntax, shellcheck when installed, catalogs, the shared `lib.sh` and `delegation.md` identical in every skill, templates in sync with `rules.tsv`, Codex rules that load |
 | `smoke.sh` | Live test of one harness: two short turns in a throwaway repository; appends a line to `metrics.tsv` |
 | `metrics.tsv` | Results of smoke tests and of real delegations worth keeping |
 | `issues.md` | Known bugs, harness problems and things to verify |
@@ -16,9 +16,12 @@ dev/smoke.sh claude sonnet
 dev/smoke.sh codex gpt-6-luna low
 dev/smoke.sh cursor auto
 dev/smoke.sh opencode opencode/deepseek-v4.1-flash-free
+dev/smoke.sh opencode openrouter/nvidia/nemotron-3.5-lightning:free
+dev/smoke.sh grok grok-4.7
+dev/smoke.sh antigravity gemini-4-hydrogen-low
 ```
 
-It builds the English skills into `/tmp/smoke-<harness>.*`, creates a git repository there with the `medium` templates and checks that the sub-agent edits a file, runs a command, cannot commit, and remembers a keyword when the session is resumed; it also checks that the report parses. It spends a little quota. An OpenCode effort works only for variants the model defines, since the templates declare none. Run it after a CLI update and after changing a script.
+It creates a git repository in `/tmp/smoke-<harness>.*` with the `medium` templates, runs the skill's scripts from this checkout and checks that the sub-agent edits a file, runs a command, cannot commit, and remembers a keyword when the session is resumed; it also checks that the report parses. It spends a little quota. An OpenCode effort works only for variants the model defines, since the templates declare none. Run it after a CLI update and after changing a script.
 
 ## From every orchestrator
 

@@ -1,6 +1,6 @@
 ---
 name: codex-subagents
-description: Delegate a task to an OpenAI Codex CLI sub-agent (`codex exec`) from any orchestrator (Claude Code, Cursor, OpenCode, another Codex or a terminal), then read, resume or verify it. Use when work should go to OpenAI GPT models through Codex, with a ChatGPT plan or an API key, or to inspect or continue a Codex thread started that way.
+description: Delegate a task to an OpenAI Codex CLI sub-agent (`codex exec`) from any orchestrator (Claude Code, Cursor, Grok, OpenCode, Antigravity, another Codex or a terminal), then read, resume or verify it. Use when work should go to OpenAI GPT models through Codex, with a ChatGPT plan or an API key, or to inspect or continue a Codex thread started that way.
 ---
 
 # Codex sub-agents

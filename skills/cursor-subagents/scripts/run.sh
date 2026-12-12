@@ -10,10 +10,12 @@ set -u
 . "$(dirname "$(readlink -f "$0")")/lib.sh"
 run_args "$@"
 WATCHDOG=${WATCHDOG:-120}
-BIN=${CURSOR_AGENT:-$(command -v cursor-agent || command -v agent ||
+# Not `agent`: that name now belongs to Grok Build (grok-subagents skill).
+BIN=${CURSOR_AGENT:-$(command -v cursor-agent ||
   echo "$HOME/.config/Cursor/User/globalStorage/anysphere.cursor-agent-worker/agent-cli/.local/bin/cursor-agent")}
-[ -x "$BIN" ] || die 98 "cursor-agent not found (set CURSOR_AGENT)"
+[ -x "$BIN" ] || die 98 "cursor-agent not found (set CURSOR_AGENT; for Grok Build use grok-subagents)"
 if [ -n "${EFFORT:-}" ]; then echo "EFFORT ignored: choose the effort in the model id" >&2; fi
+prompt_arg
 if [ -z "$SESSION" ]; then
   SESSION=$(cd "$WS" && "$BIN" create-chat 2>/dev/null | tail -1)
   case $SESSION in
@@ -29,6 +31,6 @@ if [ -n "${MODE:-}" ]; then
 elif [ "${ALLOW_SHELL:-1}" = 1 ]; then
   ARGS+=(--force)   # without it every shell command is rejected in -p; deny rules still win
 fi
-run_watched /dev/null "$BIN" "${ARGS[@]}" "$(cat "$PROMPT")"
-if [ "$RC" -eq 0 ] && grep -q '"is_error": \?true' "$OUT"; then RC=95; fi
+run_watched /dev/null "$BIN" "${ARGS[@]}" -- "$BRIEF"
+if [ "$RC" -eq 0 ] && turn_failed '.type == "result" and .is_error == true'; then RC=95; fi
 finish

@@ -61,7 +61,9 @@
       "Write(**/.cursor/cli.json)",
       "Write(**/.codex/**)",
       "Write(**/opencode.json)",
-      "Write(**/opencode.jsonc)"
+      "Write(**/opencode.jsonc)",
+      "Write(**/.grok/**)",
+      "Write(**/.agents/antigravity-settings.json)"
     ]
   }
 }

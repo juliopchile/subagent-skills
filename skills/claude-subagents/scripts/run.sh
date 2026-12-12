@@ -21,5 +21,6 @@ if [ -n "$SESSION" ]; then
 fi
 run_watched "$PROMPT" claude "${ARGS[@]}"
 save_session session_id
-if [ "$RC" -eq 0 ] && grep -q '"is_error": \?true' "$OUT"; then RC=95; fi
+# Only the result event says whether the turn failed: a tool_result also carries is_error.
+if [ "$RC" -eq 0 ] && turn_failed '.type == "result" and .is_error == true'; then RC=95; fi
 finish

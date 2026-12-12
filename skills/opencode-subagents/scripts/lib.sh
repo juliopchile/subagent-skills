@@ -51,6 +51,18 @@ run_watched() {
   trap - INT TERM HUP; RC=97
 }
 
+# prompt_arg: sets BRIEF to the brief, for a CLI that takes it only as a command-line argument.
+# Linux caps one argument at 128 KiB; pass "$BRIEF" after "--" so a leading "-" is not a flag.
+prompt_arg() {
+  [ "$(wc -c < "$PROMPT")" -lt 131072 ] || die 2 "$PROMPT is 128 KiB or more: too long for one argument"
+  BRIEF=$(cat "$PROMPT")
+}
+
+# out_test <jq program>: true when the program, given the events of $OUT as an array, yields true.
+# turn_failed <jq filter>: true when some event matches the filter (a failed turn with exit 0).
+out_test() { jq -Rne "[inputs | split(\"\\r\")[] | fromjson? | objects] | $1" < "$OUT" >/dev/null 2>&1; }
+turn_failed() { out_test "any(.[]; $1)"; }
+
 # save_session <key>: the first "<key>":"<id>" in $OUT is written to $OUT.session.
 save_session() {
   local id

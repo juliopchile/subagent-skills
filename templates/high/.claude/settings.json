@@ -76,6 +76,8 @@
       "Edit(.codex/**)",
       "Edit(opencode.json)",
       "Edit(opencode.jsonc)",
+      "Edit(.grok/**)",
+      "Edit(.agents/antigravity-settings.json)",
       "Edit(!.env.example)",
       "WebFetch",
       "WebSearch",
