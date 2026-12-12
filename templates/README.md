@@ -18,7 +18,7 @@ Every level holds the same files, and `empty` (no rules: each harness's defaults
 | `.agents/antigravity-settings.json` | Antigravity: run.sh passes it with `--settings`, since Antigravity keeps project permissions outside the repository |
 | `.claude/skills`, `.agents/skills` → `../skills` | links to the project's `skills/` folder |
 
-`.claude/skills/` and `.agents/skills/` are enough for the six harnesses: Claude Code reads the first one, Codex and Antigravity the second, OpenCode, Cursor and Grok both.
+`.claude/skills/` and `.agents/skills/` are enough for the six harnesses: Claude Code reads the first one, Codex and Antigravity the second, OpenCode, Cursor and Grok both. A project that keeps other harness folders (`.codex`, `.opencode`, `.cursor`, `.grok`) gives each the same `skills` → `../skills` link, as the root `README.md` recommends.
 
 ## Levels
 
@@ -28,7 +28,7 @@ Each level adds to the one before.
 |---|---|
 | `empty` | nothing |
 | `low` | irreversible damage: recursive deletes, `sudo`, `git push`, and `git reset`, `clean`, `checkout` and `restore`, which discard work; editing `.env` files |
-| `medium` | also changing git state (`commit`, `add`, `merge`, `rebase`, `stash`, `switch`…), adding or removing dependencies, reading `.env` files and editing the agents' own permission files. The usual level for sub-agents: commits and installs stay with the user |
+| `medium` | also forced deletes (`rm -f`), changing git state (`commit`, `add`, `merge`, `rebase`, `stash`, `switch`…), adding or removing dependencies, reading `.env` files and editing the agents' own permission files. The usual level for sub-agents: commits and installs stay with the user |
 | `high` | also the network (web tools, `curl`, `wget`, `ssh`, `scp`, `rsync`), nested sub-agents and files outside the project (except `/tmp`); the shell becomes allow-list only, so the project adds the commands it needs (`make test`, `npm run lint`…) |
 
 `.env.example` stays readable and editable where the harness can express an exception.

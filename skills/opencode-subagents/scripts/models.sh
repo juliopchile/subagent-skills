@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Models OpenCode offers now (`opencode models`), joined with the catalog. Shows the free models of
 # Zen and of OpenRouter by default; pass a regex for others ("." for every provider, "^openai/" for
-# one). With curl, OpenRouter's own list of free models is added (OpenRouter=0 skips it): OpenCode
+# one). With curl, OpenRouter's own list of free models is added (OPENROUTER=0 skips it): OpenCode
 # lists only some of them, and the rest must be declared in opencode.json before use.
 # Usage: models.sh [--rated] [regex]
 set -u

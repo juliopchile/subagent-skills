@@ -7,7 +7,7 @@ Bugs in the scripts, harness problems and things not yet verified. When an item 
 | 1 | all | The scripts were rewritten around a shared `lib.sh` (watchdog, reports, catalog table, `turn_failed`, `prompt_arg`) and have not run against the CLIs yet, the new grok and antigravity skills included. Run `dev/smoke.sh` once per harness. | to verify |
 | 2 | claude | `report.sh` follows the documented stream-json events (`system` init, `assistant`, `user`, `result` with `permission_denials`); not yet checked against real output. | to verify |
 | 3 | claude | The docs say deny rules are evaluated first, but not explicitly that they hold under `PERMISSION_MODE=bypassPermissions`. | to verify |
-| 4 | opencode | Projects still on the V1 `permission` map (`bash`, `task`): confirm that OpenCode 2.4 still enforces it, or migrate them to V2 `permissions`. | to verify |
+| 4 | opencode | Projects still on the V1 `permission` map (`bash`, `task`): confirm that OpenCode 2.5 still enforces it, or migrate them to V2 `permissions`. | to verify |
 | 5 | opencode | run.sh now maps an `error` event with exit 0 to exit 95; confirm that a real quota or 429 failure writes that event. | to verify |
 | 6 | codex | Do project rules (`.codex/rules/`) load when the project is not trusted (`--trust`)? | to verify |
 | 7 | all | With skills linked in both `.claude/skills` and `.agents/skills`, OpenCode, Cursor and Grok read both: check whether they list each skill twice. | to verify |

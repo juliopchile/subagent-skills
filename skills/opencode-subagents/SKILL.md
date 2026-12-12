@@ -45,7 +45,7 @@ OpenRouter is a gateway, not a harness: it runs no agent, so it has no skill of 
 - Free models end in `:free`. Limits per account: 20 requests a minute, and 50 a day, or 1000 a day after buying 10 credits or more (all time). Past them OpenRouter answers HTTP 429 `rate_limit_exceeded`; a negative balance answers 402 even for free models.
 - `openrouter/openrouter/free` is a router: it picks a random free model that supports what the request needs (tools, images). The model changes from call to call, so a resumed session may continue on another model: use a named `:free` model for delegations.
 - `~vendor/family-latest` ids follow the newest model of the family (`~recursive/flint-latest:free`); a session started on one may resume on a newer model.
-- OpenCode lists only the OpenRouter models its registry knows. models.sh also asks OpenRouter for its free models and names those OpenCode does not list; declare one before using it:
+- OpenCode lists only the OpenRouter models its registry knows. With `curl`, models.sh also asks OpenRouter for its free models and names those OpenCode does not list (`OPENROUTER=0` skips the query); declare one before using it:
 
   ```json
   {"providers": {"openrouter": {"models": {"google/gemma-4-31b-it:free": {"name": "Gemma 4 31B (free)", "limit": {"context": 262144}, "capabilities": {"tools": true}}}}}}
