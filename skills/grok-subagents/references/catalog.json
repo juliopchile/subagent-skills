@@ -1,0 +1,7 @@
+{
+  "harness": "grok",
+  "reviewed": "2026-12-12",
+  "models": [
+    {"id": "grok-4.7", "tier": null, "free": true, "context": null, "efforts": ["low", "medium", "high", "xhigh"], "good_for": [], "basis": null, "seen": "2026-12-12", "note": "default; the only model of a Cursor login on the free plan"}
+  ]
+}

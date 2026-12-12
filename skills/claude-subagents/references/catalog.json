@@ -1,0 +1,10 @@
+{
+  "harness": "claude",
+  "reviewed": "2026-12-01",
+  "models": [
+    {"id": "claude-opus-5-5", "tier": "S", "free": false, "context": null, "efforts": ["low", "medium", "high", "xhigh", "max"], "good_for": ["architecture", "debugging", "coding", "review"], "basis": "vendor", "seen": "2026-12-01", "note": "alias opus; the most expensive: keep it for the hardest tasks"},
+    {"id": "claude-sonnet-5-5", "tier": "A", "free": false, "context": null, "efforts": ["low", "medium", "high", "xhigh", "max"], "good_for": ["coding", "debugging", "refactoring", "agentic"], "basis": "vendor", "seen": "2026-12-01", "note": "alias sonnet"},
+    {"id": "claude-haiku-5-5", "tier": "C", "free": false, "context": null, "efforts": ["low", "medium", "high", "xhigh", "max"], "good_for": ["simple", "fast", "cheap"], "basis": "vendor", "seen": "2026-12-01", "note": "alias haiku"},
+    {"id": "claude-fable-5-2", "tier": null, "free": false, "context": null, "efforts": ["low", "medium", "high", "xhigh", "max"], "good_for": [], "basis": null, "seen": "2026-12-01", "note": "alias fable"}
+  ]
+}

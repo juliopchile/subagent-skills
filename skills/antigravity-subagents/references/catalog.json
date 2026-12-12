@@ -1,0 +1,7 @@
+{
+  "harness": "antigravity",
+  "reviewed": "2026-12-12",
+  "models": [
+    {"id": "gemini-4-hydrogen", "tier": null, "free": true, "context": null, "efforts": ["low", "medium", "high", "xhigh"], "good_for": [], "basis": null, "seen": "2026-12-12", "note": "the only family of a free account; weekly quota (agy usage)"}
+  ]
+}

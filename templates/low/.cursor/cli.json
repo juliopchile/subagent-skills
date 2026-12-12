@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Shell(rm -r)",
+      "Shell(rm -R)",
+      "Shell(rm -rf)",
+      "Shell(rm -fr)",
+      "Shell(rm -Rf)",
+      "Shell(rm -fR)",
+      "Shell(rm --recursive)",
+      "Shell(sudo)",
+      "Shell(git push)",
+      "Shell(git reset)",
+      "Shell(git clean)",
+      "Shell(git checkout)",
+      "Shell(git restore)",
+      "Write(**/.env)",
+      "Write(**/.env.*)"
+    ]
+  }
+}
